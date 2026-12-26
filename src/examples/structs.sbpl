@@ -5,8 +5,7 @@ struct Rectangle in
     height int64
 end
 
-func Rectangle.area ptr@Rectangle : int64 in
-    let rect
+func Rectangle.area rect ptr@Rectangle : int64 in
     rect Rectangle.width ??
     rect Rectangle.height ??
     *

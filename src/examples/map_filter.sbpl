@@ -4,8 +4,7 @@ func square int64 : int64 in dup * end
 func even? int64 : bool in 2 % 0 = end
 
 ; array.sbpl declares the generic function types Mapper@A@B and Predicate@T
-func map@A@B ptr@Mapper@A@B ptr@Array@A ptr@Array@B : in
-    let f src dest
+func map@A@B f ptr@Mapper@A@B src ptr@Array@A dest ptr@Array@B : in
     src ptr@any dest ptr@any != assert
     dest Array.clear
     0 let i
@@ -15,8 +14,7 @@ func map@A@B ptr@Mapper@A@B ptr@Array@A ptr@Array@B : in
     end
 end
 
-func filter@T ptr@Predicate@T ptr@Array@T ptr@Array@T : in
-    let f src dest
+func filter@T f ptr@Predicate@T src ptr@Array@T dest ptr@Array@T : in
     src dest != assert
     dest Array.clear
     0 let i
@@ -27,8 +25,7 @@ func filter@T ptr@Predicate@T ptr@Array@T ptr@Array@T : in
     end
 end
 
-func print_ints ptr@Array@int64 : in
-    let xs
+func print_ints xs ptr@Array@int64 : in
     "[ " prints
     0 let i
     while i xs Array.len < do
